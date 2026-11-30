@@ -20,6 +20,7 @@ const customEmojis = {
     rate_star: "./emojis/GJ_sStarsIcon_001-uhd.png",
     slow: "./emojis/boost_01_001-uhd.png",
     fast: "./emojis/boost_05_001-uhd.png",
+    timings: "./emojis/communityIcon_03_001-uhd.png",
 };
 
 function scanForEmojis(root = document.body) {
