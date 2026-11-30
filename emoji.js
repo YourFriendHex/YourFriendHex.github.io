@@ -24,6 +24,7 @@ const customEmojis = {
     memory: "./emojis/d_key01_001-uhd.png",
     slow: "./emojis/boost_01_001-uhd.png",
     fast: "./emojis/boost_05_001-uhd.png",
+    gimmicky: "./emojis/edit_eeFALBtn_001-uhd.png",
 };
 
 function scanForEmojis(root = document.body) {
