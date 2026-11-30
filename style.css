@@ -1887,4 +1887,35 @@ main {
     filter: brightness(1.15);
 }
 
+.level-info-bottom-row {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+#level-skillsets-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 28px;
+}
+
+.level-skillset {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 9px;
+    border: 1px solid var(--box-outline);
+    background: var(--button-background);
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+@media (max-width: 500px) {
+    .level-info-bottom-row {
+        grid-template-columns: 1fr;
+    }
+}
 
