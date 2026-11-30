@@ -27,13 +27,9 @@ const customEmojis = {
     flow: "./emojis/gj_streakBtn_off_001-uhd 2.png",
 };
 
-function scanForEmojis(root = document.body) {
 
-    const walker = document.createTreeWalker(
-        root,
-        NodeFilter.SHOW_TEXT
-    );
-
+function scanForEmojis(root = document.body, enableTooltips = false) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     const textNodes = [];
 
     while (walker.nextNode()) {
@@ -41,7 +37,6 @@ function scanForEmojis(root = document.body) {
     }
 
     textNodes.forEach(node => {
-
         const regex = /:([a-zA-Z0-9_]+):/g;
         const text = node.nodeValue;
         const fragment = document.createDocumentFragment();
@@ -50,9 +45,7 @@ function scanForEmojis(root = document.body) {
         let match;
 
         while ((match = regex.exec(text)) !== null) {
-
             const imagePath = customEmojis[match[1]];
-
             if (!imagePath) continue;
 
             fragment.appendChild(
@@ -64,7 +57,23 @@ function scanForEmojis(root = document.body) {
             image.alt = match[0];
             image.className = "custom-emoji";
 
-            fragment.appendChild(image);
+            if (enableTooltips) {
+                const wrapper = document.createElement("span");
+                const name = match[1]
+                    .replace(/_/g, " ")
+                    .replace(/\b\w/g, letter => letter.toUpperCase());
+
+                wrapper.className = "custom-emoji-tooltip";
+                wrapper.dataset.emojiName = name;
+                wrapper.setAttribute("role", "button");
+                wrapper.setAttribute("tabindex", "0");
+                wrapper.setAttribute("aria-label", name);
+
+                wrapper.appendChild(image);
+                fragment.appendChild(wrapper);
+            } else {
+                fragment.appendChild(image);
+            }
 
             lastIndex = regex.lastIndex;
         }
@@ -78,6 +87,33 @@ function scanForEmojis(root = document.body) {
         node.replaceWith(fragment);
     });
 }
+
+// Handle tooltip clicks and clicks outside the emojis
+document.addEventListener("click", event => {
+    const wrapper = event.target.closest(".custom-emoji-tooltip");
+
+    document.querySelectorAll(".custom-emoji-tooltip.is-active")
+        .forEach(element => {
+            if (element !== wrapper) {
+                element.classList.remove("is-active");
+            }
+        });
+
+    if (wrapper) {
+        wrapper.classList.toggle("is-active");
+    }
+});
+
+// Support keyboard interaction
+document.addEventListener("keydown", event => {
+    if (
+        (event.key === "Enter" || event.key === " ") &&
+        event.target.matches(".custom-emoji-tooltip")
+    ) {
+        event.preventDefault();
+        event.target.click();
+    }
+});
 
 document.addEventListener("DOMContentLoaded", () => {
     scanForEmojis();
