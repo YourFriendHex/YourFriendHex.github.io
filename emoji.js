@@ -26,6 +26,7 @@ const customEmojis = {
     fast: "./emojis/boost_05_001-uhd.png",
     gimmicky: "./emojis/edit_eeFALBtn_001-uhd.png",
     learny: "./emojis/d_potion01_001-uhd.png",
+    flow: "./emojis/gj_streakBtn_off_001-uhd 2.png",
 };
 
 function scanForEmojis(root = document.body) {
