@@ -18,6 +18,8 @@ const customEmojis = {
     paint: "./emojis/GJ_paintBtn_001-uhd.png",
     grey_star: "./emojis/GJ_starsIcon_gray_001-uhd.png",
     rate_star: "./emojis/GJ_sStarsIcon_001-uhd.png",
+    slow: "./emojis/boost_01_001-uhd.png",
+    fast: "./emojis/boost_05_001-uhd.png",
 };
 
 function scanForEmojis(root = document.body) {
