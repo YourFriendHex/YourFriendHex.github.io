@@ -27,7 +27,7 @@ async function loadLevel() {
             verifier: row[5],
             thumbnail: row[6],
             notes: row[8],
-            awardedPoints: Number(row[9]) || 0
+            awardedPoints: Number(row[9]) || 0,
             skillsets: (row[10] || "")
                 .split(",")
                 .map(skillset => skillset.trim())
