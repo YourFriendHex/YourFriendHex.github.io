@@ -28,6 +28,11 @@ async function loadLevel() {
             thumbnail: row[6],
             notes: row[8],
             awardedPoints: Number(row[9]) || 0
+            skillsets: (row[10] || "")
+                .split(",")
+                .map(skillset => skillset.trim())
+                .filter(Boolean)
+                .slice(0, 3)
         };
 
     });
@@ -70,6 +75,22 @@ starsContainer.setAttribute(
     "aria-label",
     `${awardedPoints} out of 5 points awarded`
 );
+
+// Display skillsets
+const skillsetsContainer = document.getElementById("level-skillsets-list");
+
+skillsetsContainer.textContent = "";
+
+level.skillsets.forEach(skillset => {
+    const element = document.createElement("span");
+
+    element.className = "level-skillset";
+    element.textContent = skillset;
+
+    skillsetsContainer.appendChild(element);
+});
+
+scanForEmojis(skillsetsContainer, true);
 
 
    
