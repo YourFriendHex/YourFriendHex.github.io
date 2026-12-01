@@ -25,6 +25,7 @@ const customEmojis = {
     gimmicky: "./emojis/edit_eeFALBtn_001-uhd.png",
     learny: "./emojis/d_potion01_001-uhd.png",
     flow: "./emojis/gj_streakBtn_off_001-uhd 2.png",
+    duals: "./emojis/portal_11_front_001-uhd.png",
 };
 
 
