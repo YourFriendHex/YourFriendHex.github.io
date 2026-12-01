@@ -32,7 +32,7 @@ async function loadLevel() {
                 .split(",")
                 .map(skillset => skillset.trim())
                 .filter(Boolean)
-                .slice(0, 3)
+                
         };
 
     });
