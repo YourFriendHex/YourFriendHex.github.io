@@ -8,6 +8,7 @@ async function loadPlayer() {
     const players = await getPlayers();
     const completions = await getCompletions();
     const levelRows = await getSheet("Levels");
+    const progressEntries = await getProgress();
 
     // Turn the level rows into level objects
     const levels = levelRows.map(row => {
@@ -72,6 +73,69 @@ async function loadPlayer() {
     const playerCompletions = completions.filter(completion =>
         completion.player === playerName
     );
+
+    
+// Find this player's current progress
+// Hide progress for levels they have completed
+const playerProgress = progressEntries
+    .filter(entry =>
+        entry.player === playerName &&
+        !playerCompletions.some(completion =>
+            completion.levelID === entry.levelID
+        )
+    )
+    .map(entry => ({
+        ...entry,
+        level: levels.find(level =>
+            level.levelID === entry.levelID
+        )
+    }))
+    .filter(entry => entry.level !== undefined);
+
+// Find the progress section
+const progressList = document.getElementById("player-progress");
+
+// Display progress entries
+if (playerProgress.length === 0) {
+
+    progressList.textContent =
+        "This player has no recorded progress.";
+
+} else {
+
+    playerProgress.forEach(entry => {
+
+        const progressElement = document.createElement("div");
+        progressElement.className = "progress-level";
+
+        const levelLink = document.createElement("a");
+        levelLink.href = `level.html?id=${encodeURIComponent(entry.level.levelID)}`;
+        levelLink.className = "progress-level-link";
+
+        const thumbnail = document.createElement("img");
+        thumbnail.src = entry.level.thumbnail;
+        thumbnail.alt = `${entry.level.name} thumbnail`;
+        thumbnail.className = "level-thumbnail";
+
+        const levelName = document.createElement("strong");
+        levelName.textContent = entry.level.name;
+
+        levelLink.appendChild(thumbnail);
+        levelLink.appendChild(levelName);
+
+        const progressText = document.createElement("span");
+        progressText.className = "progress-description";
+        progressText.textContent = entry.progress;
+
+        progressElement.appendChild(levelLink);
+        progressElement.appendChild(progressText);
+
+        progressList.appendChild(progressElement);
+
+    });
+
+}
+
 
     // Find the actual level information for each completion
     // Exclude levels that this player verified
