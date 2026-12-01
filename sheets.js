@@ -125,6 +125,22 @@ async function getCompletions() {
 }
 
 
+// Get player progress data from Google Sheets
+async function getProgress() {
+
+    const rows = await getSheet("Progress");
+
+    const progress = rows.map(row => ({
+        player: row[0],
+        levelID: row[1],
+        progress: row[2]
+    }));
+
+    return progress;
+}
+
+
+
 
 async function getPlayerScores() {
 
