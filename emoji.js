@@ -26,6 +26,7 @@ const customEmojis = {
     learny: "./emojis/d_potion01_001-uhd.png",
     flow: "./emojis/gj_streakBtn_off_001-uhd 2.png",
     duals: "./emojis/portal_11_front_001-uhd.png",
+    high_cps: "./emojis/GJ_sTrendingIcon_001-uhd.png",
 };
 
 
