@@ -27,10 +27,9 @@ const customEmojis = {
     flow: "./emojis/gj_streakBtn_off_001-uhd 2.png",
     duals: "./emojis/portal_11_front_001-uhd.png",
     high_cps: "./emojis/GJ_sTrendingIcon_001-uhd.png",
-    short: "./emojis/d_time01_001-uhd.png",
-    medium: "./emojis/d_time01_001-uhd.png",
-    long: "./emojis/d_time01_001-uhd.png",
-    xl: "./emojis/d_time01_001-uhd.png",
+    time: "./emojis/d_time01_001-uhd.png",
+    chokepoints: "./emojis/explosionIcon_20_001-uhd.png",
+  
 };
 
 
