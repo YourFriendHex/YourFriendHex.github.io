@@ -106,7 +106,7 @@ if (playerProgress.length === 0) {
     playerProgress.forEach(entry => {
 
         const progressElement = document.createElement("div");
-        progressElement.className = "progress-level";
+        progressElement.className = "level progress-level";
 
         const levelLink = document.createElement("a");
         levelLink.href = `level.html?id=${encodeURIComponent(entry.level.levelID)}`;
