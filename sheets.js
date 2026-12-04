@@ -93,7 +93,8 @@ async function getPlayers() {
             tags: row[1],
             gradient: row[2],
             hardest: row[3],
-            avatar: row[5]
+            avatar: row[5],
+            bio: row[6]
         };
 
     });
