@@ -55,10 +55,21 @@ async function loadPlayer() {
         `${completionPercentage.toFixed(1)}% (${beatenRankedLevels.length}/${rankedLevels.length})`;
 
     // Display the player's hardest completed level
-    document.getElementById("player-hardest").textContent =
-    player.hardest && player.hardest.trim()
-        ? player.hardest
-        : "Not specified";
+    document.getElementById("player-hardest").textContent = 
+        player.hardest && player.hardest.trim() 
+            ? player.hardest 
+            : "Not specified";
+
+    const bioElement = document.getElementById("player-bio");
+
+    if(player.bio && player.bio.trim()) {
+        bioElement.textContent = player.bio;
+    } else {
+        bioElement.textContent = "Nothing here yet.";
+    }
+    
+
+    
 
     // Create the HTML for this player's tags
     const tagHTML = createTagHTML(player);
