@@ -218,8 +218,40 @@ scanForEmojis(skillsetsContainer, true);
 
         levelProgress.forEach(entry => {
 
-            const player = players.find(player => 
-                player.name === entry.player
+            
+
+            // Create the container for this player's progress
+            const progressElement = document.createElement("div");
+
+            progressElement.className = "level progress-level";
+
+            // Create a link to the player's profile
+            const playerLink = document.createElement("a");
+
+            playerLink.href =
+            `playerdata.html?name=${encodeURIComponent(entry.player)}`;
+
+            playerLink.textContent = entry.player;
+            
+            // Create the player's progress description
+            const progressDescription = document.createElement("span");
+
+            progressDescription.className = "progress-description";
+            progressDescription.textContent = entry.progress;
+
+            // Give the player link its styling
+            playerLink.className = "progress-level-link";
+
+            // Add the player name and progress to the entry
+            progressElement.appendChild(playerLink);
+            progressElement.appendChild(progressDescription);
+
+            // Add the finished entry to the progress list
+            progressList.appendChild(progressElement);
+
+
+            
+}
             );
 
         });
