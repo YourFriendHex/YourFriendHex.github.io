@@ -198,7 +198,7 @@ scanForEmojis(skillsetsContainer, true);
     // Find progress entries for this level
     // except for people who have completed it
     const levelProgress = progressEntries.filter(entry =>
-        entey.levelID === levelID &&
+        entry.levelID === levelID &&
         !completions.some(completion =>
             completion.player === entry.player &&
             completion.levelID === levelID
@@ -251,8 +251,8 @@ scanForEmojis(skillsetsContainer, true);
 
 
             
-}
-            );
+
+            
 
         });
 
