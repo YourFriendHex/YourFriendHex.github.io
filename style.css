@@ -805,6 +805,7 @@ main {
 .hardest-card,
 .player-stat-card,
 .player-info-card,
+.player-bio-card,
 .level-detail-card {
     background: var(--box-background);
     color: var(--text-color);
