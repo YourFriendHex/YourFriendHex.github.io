@@ -195,6 +195,44 @@ scanForEmojis(skillsetsContainer, true);
         completion.player !== level.verifier
     );
 
+    // Find progress entries for this level
+    // except for people who have completed it
+    const levelProgress = progressEntries.filter(entry =>
+        entey.levelID === levelID &&
+        !completions.some(completion =>
+            completion.player === entry.player &&
+            completion.levelID === levelID
+        )
+    );
+
+    //Fine progress list on the page
+    const progressList = document.getElementById("level-progress");
+
+    //Check if anyone has progress
+    if (levelProgress.length === 0) {
+
+        progressList.textContent = 
+            "No one has recorded progress on this level yet.";
+
+    } else {
+
+        levelProgress.forEach(entry => {
+
+            const player = players.find(player => 
+                player.name === entry.player
+            );
+
+        });
+
+    }
+
+
+
+
+        
+
+    
+
     // Find the victor list on the page
 const victorList = document.getElementById("victor-list");
 
