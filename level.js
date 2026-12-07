@@ -15,6 +15,9 @@ async function loadLevel() {
     // Get player information from Google Sheets
     const players = await getPlayers();
 
+    // Get player progress from Google Sheets
+    const progressEntries = await getProgress();
+
     // Turn the spreadsheet rows into level objects
     const levels = levelRows.map(row => {
 
@@ -145,21 +148,21 @@ scanForEmojis(skillsetsContainer, true);
 
         // Change the bar's color based on the average rating
         if (ratingName === "gameplay") {
-             // Gameplay: red at 0, yellow at 5, green at 10
+            // Gameplay: green at 0, yellow at 5, red at 10
             if (average <= 5) {
                 const amount = average / 5;
-                const green = Math.round(255 * amount);
+                const red = Math.round(255 * amount);
+
+                fillElement.style.backgroundColor =
+                    `rgb(${red}, 255, 0)`;
+            } else {
+                const amount = (average - 5) / 5;
+                const green = Math.round(255 * (1 - amount));
 
                 fillElement.style.backgroundColor =
                     `rgb(255, ${green}, 0)`;
-            } else {
-                const amount = (average - 5) / 5;
-                const red = Math.round(255 * (1 - amount));
-                const blueGreen = Math.round(175 * amount);
-
-                fillElement.style.backgroundColor =
-                    `rgb(${red}, 255, ${blueGreen})`;
             }
+            
         } else if (ratingName === "enjoyment") {
             // Enjoyment: red at 0, yellow at 5, green at 10
             if (average <= 5) {
