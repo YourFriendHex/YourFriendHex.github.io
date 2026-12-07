@@ -98,7 +98,42 @@ const themes = {
         ratingText: "#eeeeee",
 
         bottomGif: "https://ik.imagekit.io/2p4y4oqkx/IMG_2899.gif"
-    }
+    },
+
+    NewTheme: {
+        name: "NewTheme",
+
+        pageBackground: "#f2f2f2",
+        pageImage: "none",
+
+        headerImage:
+            'url("copy_343ABA05-15B9-43E9-93F7-6299D6457447.gif")',
+        headerText: "#ffffff",
+
+        boxBackground: `
+            linear-gradient(
+                135deg,
+                #ffffff 0%,
+                #e3feff 100%
+            )
+        `,
+        boxOutline: "#e5e5e5",
+
+        textColor: "#222222",
+        secondaryTextColor: "#666666",
+        linkColor: "#4a78d0",
+
+        buttonBackground: "#222222",
+        buttonText: "#ffffff",
+        buttonHover: "#444444",
+
+        accentColor: "#4a78d0",
+
+        ratingBackground: "#dddddd",
+        ratingText: "#222222",
+
+        bottomGif: "https://ik.imagekit.io/2p4y4oqkx/IMG_2891.gif"
+    },
 };
 
 
