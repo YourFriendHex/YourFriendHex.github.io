@@ -100,7 +100,7 @@ const themes = {
         bottomGif: "https://ik.imagekit.io/2p4y4oqkx/IMG_2899.gif"
     },
 
-    NewTheme: {
+    newtheme: {
         name: "NewTheme",
 
         pageBackground: "#f2f2f2",
