@@ -65,7 +65,7 @@ const themes = {
         bottomGif: "https://ik.imagekit.io/2p4y4oqkx/IMG_2891.gif"
     },
 
-    Slaughterhouse: {
+    slaughterhouse: {
         name: "Slaughterhouse",
 
         pageBackground: "#000000",
